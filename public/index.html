@@ -1,11 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Snowball</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    
+    <section id="accueil">
+        <p class="surtitre">Un message pour toi</p>
+        <h1><span class="pour">Toi</span>, quelqu'un t'a caché un message sous la neige</h1>
+        <button id="btn-micro" aria-label="Souffler dans le micro"><img src="images/sound.svg" alt=""></button>
+        <h2>Souffle sur l'écran</h2>
+        <p>Autorise le micro, puis souffle fort pour faire envoler la neige</p>
+        <button id="btn-gratter" class="lien">Pas de micro&nbsp;? Gratte avec ton doigt</button>
+    </section>
+    <section id="souffle" hidden>
+        <p class="surtitre">Ça fond…</p>
+        <canvas id="neige-souffle"></canvas>
+        <h2>Encore&nbsp;!</h2>
+        <progress id="jauge" value="0" max="100" aria-label="Neige soufflée"></progress>
+        <p>La neige s'envole là où tu souffles</p>
+    </section>
+    <section id="grattage" hidden>
+        <p class="surtitre">Micro refusé&nbsp;? Pas grave</p>
+        <h1>Gratte la neige avec ton doigt</h1>
+        <canvas id="neige-grattage"></canvas>
+        <p>Frotte l'écran&nbsp;: chaque passage enlève un peu de neige</p>
+        <button id="btn-reessayer" class="lien">Réessayer avec le micro</button>
+    </section>
+    <section id="message" hidden>
+        <img src="images/flocon.svg" alt="">
+        <h1>Joyeux Noël, <span class="pour">Toi</span></h1>
+        <p>Que la fin d'année soit aussi douce que cette neige</p>
+        <p>De la part de <span class="de">quelqu'un</span></p>
+        <form id="form-partage">
+            <h2>À ton tour&nbsp;: fais grossir la boule de neige</h2>
+            <label for="prenom" >Prénom de la personne</label>
+            <input id="prenom" type="text" maxlength="30" required placeholder="Ex. Michou" autocomplete="off">
+            <button type="submit" class="btn-principal">Envoie la neige à quelqu'un</button>
+        </form>
+        <p id="compteur">Déjà <span id="nombre">1</span> personne a reçu cette neige avant toi</p>
+    </section>
 </body>
+
 </html>
