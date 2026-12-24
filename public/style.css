@@ -7,24 +7,43 @@
   --blanc: #FFFFFF;
   --rose-pale: #F9D5D7;
 }
+
+/* poppins-regular - latin_latin-ext */
+@font-face {
+  font-display: swap;
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  src: url('fonts/poppins-v24-latin_latin-ext-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  src: url('fonts/poppins-v24-latin_latin-ext-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-display: swap;
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  src: url('fonts/poppins-v24-latin_latin-ext-700.woff2') format('woff2');
+}
+
 *{
     box-sizing: border-box;
     margin: 0;
 }
+
 body{
     font-family: 'Poppins', sans-serif;
     background-color: var(--prune);
     min-height: 100dvh;
 }
 [hidden] { display: none !important; }
-
-canvas{
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    prefers-reduced-motion: no-preference;
-}
 
 section{
     background:
@@ -62,6 +81,15 @@ button{
     font:inherit;
 }
 
+#flocons{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
 #btn-micro{
     width: 96px;
     height: 96px;
@@ -95,14 +123,10 @@ button:focus-visible{
     outline-offset: 3px;
 }
 
-canvas{
+#neige-souffle, #neige-grattage{
     width: 100%;
     flex: 1;
     border-radius: 16px;
-}
-#neige-grattage{
-    touch-action: none;
-    cursor: crosshair;
 }
 
 #souffle .surtitre{
@@ -195,4 +219,8 @@ input:focus-visible{
 #compteur{
     color: var(--prune-doux);
     font-size: 0.7rem;
+}
+
+@media (prefers-reduced-motion: reduce){
+    #flocons{ display: none; }
 }
