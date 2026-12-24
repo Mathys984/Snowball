@@ -51,7 +51,8 @@ section{
     linear-gradient(160deg, var(--corail-fonce), var(--corail-clair));
     display: flex;
     flex-direction: column;
-    min-height: 100dvh;
+    container-type: inline-size;
+    min-height: max(100dvh, 640px);
     padding: 2.5rem 1.5rem;
     max-width: 430px;
     margin: 0 auto;
@@ -69,7 +70,9 @@ section{
 h1{
     color: var(--blanc);
     text-align: left;
-    font-size: clamp(1.6rem, 6vw, 2.2rem);
+    font-size: clamp(1.6rem, 6cqi, 2.2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
 }
 
 h2,p{

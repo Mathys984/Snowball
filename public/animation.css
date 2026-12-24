@@ -1,0 +1,146 @@
+/* =====================================================
+   Animations de la boule de neige
+   ===================================================== */
+
+/* --- La page de chargement --- */
+#chargement{
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: linear-gradient(160deg, var(--corail-fonce), var(--corail-clair));
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    /* Filet de sécurité : si le script ne tourne pas, l'écran disparaît seul après 4 s */
+    animation: disparaitre 0.5s ease 4s forwards;
+}
+
+#chargement img{
+    width: 72px;
+}
+
+#chargement p{
+    color: var(--blanc);
+    font-size: 0.75rem;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+}
+
+/* Le script ajoute cette classe quand la page est prête */
+#chargement.fini{
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* --- Les mouvements, seulement pour qui ne les a pas désactivés --- */
+@media (prefers-reduced-motion: no-preference){
+
+    /* Le flocon de chargement tourne en respirant */
+    #chargement img{
+        animation: tourbillon 2.4s ease-in-out infinite;
+    }
+
+    /* Chaque écran apparaît en fondu… */
+    body.pret section{
+        animation: fondu 0.4s ease backwards;
+    }
+
+    /* …et ses éléments montent l'un après l'autre */
+    body.pret section > *{
+        animation: monter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+    body.pret section > :nth-child(2){ animation-delay: 0.08s; }
+    body.pret section > :nth-child(3){ animation-delay: 0.16s; }
+    body.pret section > :nth-child(4){ animation-delay: 0.24s; }
+    body.pret section > :nth-child(5){ animation-delay: 0.32s; }
+    body.pret section > :nth-child(n+6){ animation-delay: 0.4s; }
+
+    /* Un halo s'échappe du bouton micro, pour donner envie de le toucher */
+    #btn-micro{
+        position: relative;
+        transition: transform 0.15s ease;
+    }
+    #btn-micro::after{
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 3px solid var(--jaune);
+        pointer-events: none;
+        animation: halo 1.8s ease-out infinite;
+    }
+    #btn-micro:hover{
+        transform: scale(1.05);
+    }
+
+    /* « Encore ! » respire pendant qu'on souffle */
+    #souffle h2{
+        animation:
+            monter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.16s backwards,
+            respirer 0.8s ease-in-out 0.8s infinite alternate;
+    }
+
+    /* Le flocon du message éclot, puis tourne doucement */
+    #message > img{
+        animation:
+            eclore 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
+            tourner 16s linear 0.9s infinite;
+    }
+
+    /* Le bouton principal se soulève au survol, et rebondit quand le lien part */
+    .btn-principal{
+        transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-principal:hover{
+        transform: translateY(-2px);
+    }
+    .btn-principal.succes{
+        animation: rebond 0.5s ease;
+    }
+}
+
+/* --- Les mouvements eux-mêmes --- */
+@keyframes disparaitre{
+    to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes tourbillon{
+    0%   { transform: rotate(0deg) scale(0.9); }
+    50%  { transform: rotate(180deg) scale(1.05); }
+    100% { transform: rotate(360deg) scale(0.9); }
+}
+
+@keyframes fondu{
+    from { opacity: 0; }
+}
+
+@keyframes monter{
+    from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes halo{
+    from { transform: scale(1); opacity: 0.8; }
+    to   { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes respirer{
+    to { transform: scale(1.06); }
+}
+
+@keyframes eclore{
+    from { opacity: 0; transform: scale(0) rotate(-120deg); }
+    70%  { transform: scale(1.15) rotate(10deg); }
+    to   { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes tourner{
+    to { transform: rotate(360deg); }
+}
+
+@keyframes rebond{
+    40% { transform: scale(1.06); }
+    70% { transform: scale(0.98); }
+}

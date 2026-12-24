@@ -4,10 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snowball</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <link rel="icon" href="images/flocon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <div id="chargement" role="status">
+        <img src="images/flocon.png" alt="">
+        <p>La neige arrive…</p>
+    </div>
     <canvas id="flocons" aria-hidden="true"></canvas>
     <section id="accueil" >
         <p class="surtitre">Un message pour toi</p>
@@ -23,6 +30,7 @@
         <h2>Encore&nbsp;!</h2>
         <progress id="jauge" value="0" max="100" aria-label="Neige soufflée"></progress>
         <p>La neige s'envole là où tu souffles</p>
+        <button id="btn-plutot-gratter" class="lien">Plutôt gratter avec ton doigt</button>
     </section>
     <section id="grattage" hidden>
         <p class="surtitre">Micro refusé&nbsp;? Pas grave</p>
